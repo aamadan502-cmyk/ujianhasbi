@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile containing roles and identification.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "guru", "staff", "student"] },
+        "nisn": { "type": "string" },
+        "major": { "type": "string", "enum": ["TKJ", "DKV", "AK", "BC", "MPLB", "BD"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Student": {
+      "title": "Student Data",
+      "description": "Information about students for administrative tasks.",
+      "type": "object",
+      "properties": {
+        "nisn": { "type": "string" },
+        "name": { "type": "string" },
+        "class": { "type": "string" },
+        "major": { "type": "string" }
+      },
+      "required": ["nisn", "name", "class", "major"]
+    },
+    "Attendance": {
+      "title": "Attendance Record",
+      "description": "Daily attendance for students and staff.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userRole": { "type": "string" },
+        "date": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["hadir", "izin", "sakit", "alfa"] },
+        "type": { "type": "string", "enum": ["siswa", "karyawan"] },
+        "major": { "type": "string" }
+      },
+      "required": ["userId", "date", "status", "type"]
+    },
+    "Question": {
+      "title": "Exam Question",
+      "description": "Multiple choice exam questions categorized by major and difficulty.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "correctAnswer": { "type": "integer" },
+        "difficulty": { "type": "string", "enum": ["easy", "hard"] },
+        "major": { "type": "string" }
+      }
+    },
+    "ExamResult": {
+      "title": "Exam Result",
+      "description": "The outcome of a student's exam attempt.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "nisn": { "type": "string" },
+        "major": { "type": "string" },
+        "score": { "type": "number" },
+        "totalQuestions": { "type": "integer" },
+        "correctAnswers": { "type": "integer" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profiles and roles."
+    },
+    "/students/{nisn}": {
+      "schema": "Student",
+      "description": "Administrative records of students."
+    },
+    "/attendance/{recordId}": {
+      "schema": "Attendance",
+      "description": "Daily attendance records."
+    },
+    "/questions/{questionId}": {
+      "schema": "Question",
+      "description": "Exam questions."
+    },
+    "/examResults/{resultId}": {
+      "schema": "ExamResult",
+      "description": "Student exam results."
+    }
+  }
+}
